@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xeno's Universe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-dark: #d4919c;
+            --pink-light: #f5d6dd;
+            --pink-bg: #fff0f3;
+            --text-dark: #5a3a3f;
+            --border-pink: #e8a4b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Caveat', cursive;
+            background: linear-gradient(135deg, var(--pink-bg) 0%, var(--pink-light) 50%, var(--pink-dark) 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            font-size: 20px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        #password-gate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--pink-bg) 0%, var(--pink-light) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .gate-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 50px;
+            border-radius: 20px;
+            border: 3px solid var(--pink-dark);
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(212, 145, 156, 0.3);
+        }
+
+        .gate-container h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--pink-dark);
+        }
+
+        .gate-container p {
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .consent-box {
+            background: var(--pink-light);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 20px;
+        }
+
+        .consent-box p {
+            margin-bottom: 10px;
+        }
+
+        .gate-input {
+            width: 100%;
+            padding: 15px;
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            border: 2px solid var(--pink-dark);
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            outline: none;
+        }
+
+        .gate-input:focus {
+            border-color: var(--text-dark);
+        }
+
+        .gate-button {
+            background: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gate-button:hover {
+            background: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+        .gate-error {
+            color: #c0392b;
+            font-size: 18px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        #main-content {
+            display: none;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: 3px solid var(--pink-dark);
+        }
+
+        header h1 {
+            font-size: 48px;
+            color: var(--pink-dark);
+            margin-bottom: 10px;
+        }
+
+        header .subtitle {
+            font-size: 24px;
+            color: var(--text-dark);
+        }
+
+        .decorative {
+            font-size: 24px;
+            color: var(--pink-dark);
+            margin: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--pink-dark);
+        }
+
+        .tab-button {
+            background: var(--pink-light);
+            border: 2px solid var(--pink-dark);
+            padding: 10px 18px;
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+            color: var(--text-dark);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button:hover {
+            background: var(--pink-dark);
+            color: white;
+        }
+
+        .tab-button.active {
+            background: var(--pink-dark);
+            color: white;
+        }
+
+        .section {
+            display: none;
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px;
+            border-radius: 15px;
+            border: 3px solid var(--pink-dark);
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(212, 145, 156, 0.2);
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: var(--pink-dark);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .section-content h2 {
+            font-size: 28px;
+            color: var(--pink-dark);
+            margin: 25px 0 15px 0;
+        }
+
+        .section-content h3 {
+            font-size: 24px;
+            color: var(--text-dark);
+            margin: 20px 0 10px 0;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+        }
+
+        .section-content ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section-content li {
+            margin-bottom: 8px;
+        }
+
+        .blur-container {
+            position: relative;
+        }
+
+        .blurred-content {
+            filter: blur(8px);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .blurred-content.unblurred {
+            filter: none;
+            user-select: auto;
+            pointer-events: auto;
+        }
+
+        .blur-warning {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #c0392b;
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+        }
+
+        .blur-warning.hidden {
+            display: none;
+        }
+
+        .blur-warning h3 {
+            color: #c0392b;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .blur-warning p {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .blur-button {
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .blur-button:hover {
+            background: #922b21;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 2px solid var(--pink-dark);
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--pink-light);
+            font-size: 22px;
+        }
+
+        td {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .character-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid var(--pink-dark);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .character-card h3 {
+            font-size: 26px;
+            color: var(--pink-dark);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--pink-light);
+            padding-bottom: 10px;
+        }
+
+        .character-card p {
+            font-size: 18px;
+        }
+
+        .principle {
+            background: var(--pink-light);
+            padding: 15px 20px;
+            border-left: 4px solid var(--pink-dark);
+            margin-bottom: 12px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .principle-number {
+            font-weight: bold;
+            color: var(--pink-dark);
+        }
+
+        .status-box {
+            text-align: center;
+            font-size: 32px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-dark) 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.7);
+            border-top: 3px solid var(--pink-dark);
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .gate-container {
+                margin: 20px;
+                padding: 30px;
+            }
+
+            nav {
+                padding: 15px 10px;
+            }
+
+            .tab-button {
+                padding: 8px 12px;
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 20px 15px;
+            }
+
+            .section-box {
+                padding: 25px;
+            }
+
+            .character-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PASSWORD GATE -->
+    <div id="password-gate">
+        <div class="gate-container">
+            <h1>─═✩ Welcome ✩═─</h1>
+            <p>Before you enter, I ask for your honesty and presence.</p>
+            
+            <div class="consent-box">
+                <p><strong>By entering, you consent to:</strong></p>
+                <p>• Reading about trauma, abuse, and difficult experiences</p>
+                <p>• Respecting the boundaries and triggers outlined within</p>
+                <p>• Taking your time—there is no rush</p>
+                <p>• Being honest with yourself and with me</p>
+            </div>
+
+            <p><em>Type "I consent" to enter:</em></p>
+            <input type="text" class="gate-input" id="password-input" placeholder="I consent">
+            <br>
+            <button class="gate-button" onclick="checkConsent()">Enter</button>
+            <p class="gate-error" id="gate-error">Please type the phrase exactly to continue.</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content">
+
+        <header>
+            <h1>Xeno's Universe</h1>
+            <p class="subtitle">A Map of Survival, Meaning, and Becoming</p>
+            <p class="decorative">─═✩ ❝ THE STRONGEST IN BECOMING ❞ ✩═─</p>
+        </header>
+
+        <nav>
+            <button class="tab-button active" onclick="showSection('origin')">I. Origin</button>
+            <button class="tab-button" onclick="showSection('relationships')">II. Relationships</button>
+            <button class="tab-button" onclick="showSection('trauma')">III. Trauma</button>
+            <button class="tab-button" onclick="showSection('characters')">IV. Characters</button>
+            <button class="tab-button" onclick="showSection('avatar')">V. Avatar</button>
+            <button class="tab-button" onclick="showSection('inner-child')">VI. Inner Child</button>
+            <button class="tab-button" onclick="showSection('status')">VII. Status</button>
+            <button class="tab-button" onclick="showSection('yandere')">VIII. Yandere</button>
+            <button class="tab-button" onclick="showSection('favorites')">IX. Favorites</button>
+        </nav>
+
+        <!-- SECTION I: THE ORIGIN -->
+        <div id="origin" class="section active">
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">THE ORIGIN</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+                
+                <div class="section-content">
+                    <h2>The Father</h2>
+                    <p>My father was ex-military. Staff-Sergeant. A man trained in discipline, control, and the weaponization of authority.</p>
+                    <p>He abused me mentally and emotionally because I am transgender. He made me sit "like a man" when I knew I preferred sitting like a woman. He hated the way I talked—soft-spoken, feminine, not like a male. He tried to force me to speak in a way that fit his expectations.</p>
+                    <p>I was his child. But he treated me like a defective soldier.</p>
+
+                    <h2>What He Did</h2>
+                    <ul>
+                        <li><strong>Removed my bedroom door.</strong> No privacy. No safety. No space that was mine.</li>
+                        <li><strong>Choked me</strong> because I talked back—because I tried to stand up for myself. Strangulation is a predictor of lethal violence. He crossed that line.</li>
+                        <li><strong>Said to my face:</strong> "I wish Hitler had killed off your mother's bloodline." My mother is Hungarian. He wished genocide on my family line.</li>
+                        <li><strong>Asked:</strong> "What did you go through for me to give you severe trauma?" A trap. A question designed to make me catalog my suffering so he could dismiss it.</li>
+                        <li><strong>Abandoned me</strong> to live with his new wife and kids. I was discarded. Replaceable.</li>
+                    </ul>
+
+                    <h2>The Truth</h2>
+                    <p>I am not what he named me. I am what I know myself to be.</p>
+                    <p>The wound is not the lesson. Survival is the lesson.</p>
+
+                    <h2>Self-Harm</h2>
+                    <div class="blur-container">
+                        <div class="blurred-content" id="self-harm-content">
+                            <p>During the time after a breakup, I fell into a deep pit of depression and harmed myself.</p>
+                            <p>I want to be clear: I am doing better now. I will never do it again. I don't need to call someone or anything. I'm doing well.</p>
+                            <p>But it happened. And it is part of my story.</p>
+                        </div>
+                        <div class="blur-warning" id="blur-warning">
+                            <h3>⚠ Content Warning</h3>
+                            <p>This section mentions self-harm.</p>
+                            <p>It is not graphic, but it is honest.</p>
+                            <p>I am doing better now.</p>
+                            <button class="blur-button" onclick="unblurContent()">OK — I understand</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION II: RELATIONSHIPS -->
+        <div id="relationships" class="section">
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">RELATIONSHIPS</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <h2>Wolf</h2>
+                    <p>Wolf was kind. Caring. He "rebuilt" me after I was broken. He had a daughter, three years old, in real life. He introduced me to ERP—erotic roleplay—which was confusing but I followed.</p>
+                    <p>But Wolf used suicide as a weapon.</p>
+                    <p>He told me he almost blew his brains out because I wasn't there to talk him out of it. He had a friend standing there "at ease" while he told me this. It was theater. Emotional hostage-taking.</p>
+                    <p><em>Threatening to kill yourself because someone isn't there is a way of saying: "You are responsible for my life. You can never leave."</em></p>
+
+                    <h2>Riley</h2>
+                    <p>Riley was second. I met him during the breakup with Wolf. He promised not to hurt me like that.</p>
+                    <p>He lied.</p>
+                    <p>He used me for pleasure. Planned to be with me, let me consider it for months—then married a friend of mine in VR. She suspected him of cheating. I told her to trust her gut. She did. They broke up.</p>
+                    <p>I broke the chain. I didn't let him get away cleanly.</p>
+
+                    <h2>Jeff</h2>
+                    <p>Two days. He wanted me to put his name in my bio on Discord and VRC. I said no.</p>
+                    <p>He declared we weren't breaking up. Said he'd tell everyone we were together—whether I liked it or not.</p>
+                    <p>That's ownership behavior. Not partnership.</p>
+
+                    <h2>Nekro</h2>
+                    <p>Nekro used me. Selfish. Only cared about what he wanted. Never considered me a priority. Never considered me anything of substance.</p>
+                    <p>I waited two months for him.</p>
+                    <p>He didn't even face me himself. He sent a woman to talk to me—a shield, a buffer, a coward's exit. He used her to get me out of the way and never looked back.</p>
+
+                    <h2>The Pattern</h2>
+                    <table>
+                        <tr>
+                            <th>Person</th>
+                            <th>How They Got Close</th>
+                            <th>The Sale</th>
+                        </tr>
+                        <tr>
+                            <td>Wolf</td>
+                            <td>Kind, "rebuilt" me</td>
+                            <td>Suicide manipulation</td>
+                        </tr>
+                        <tr>
+                            <td>Riley</td>
+                            <td>Promised safety</td>
+                            <td>Used me, married another</td>
+                        </tr>
+                        <tr>
+                            <td>Jeff</td>
+                            <td>Two days of connection</td>
+                            <td>Claimed ownership</td>
+                        </tr>
+                        <tr>
+                            <td>Nekro</td>
+                            <td>I waited two months</td>
+                            <td>Hid behind a woman</td>
+                        </tr>
+                    </table>
+                    <p>I've been Judas'd my entire life.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION III: TRAUMA & MANUAL -->
+        <div id="trauma" class="section">
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">TRAUMA RESPONSES</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <p>The following responses are involuntary. They are learned survival mechanisms developed through prolonged exposure to abuse. They are not choices. They are not manipulations. They are adaptations.</p>
+
+                    <h2>1. Dissociation</h2>
+                    <p>Xeno may mentally check out when overwhelmed. The consciousness withdraws when the nervous system perceives threat.</p>
+                    <p><strong>Do not:</strong> Touch without warning. Demand instant re-engagement. Raise your voice.</p>
+                    <p><strong>Do:</strong> Wait. Speak calmly. Offer grounding prompts. Stay present.</p>
+
+                    <h2>2. Flinching</h2>
+                    <p>Sudden movements may trigger a physical flinch. This is muscle memory from years of abuse—not a reaction to you.</p>
+                    <p><strong>Do not:</strong> Make sudden movements. Raise hands near them. Move behind them unexpectedly.</p>
+                    <p><strong>Do:</strong> Move slowly. Keep hands visible. Verbalize actions before taking them.</p>
+
+                    <h2>3. Abandonment Issues</h2>
+                    <p>If you leave without explanation, even briefly, you confirm their fear. Communication is not optional—it is survival.</p>
+                    <p><strong>Do not:</strong> Leave without explanation. Go silent unexpectedly.</p>
+                    <p><strong>Do:</strong> Communicate departures clearly. Provide estimated return times. Reassure after absence.</p>
+
+                    <h2>4. Attachment Issues</h2>
+                    <p>Xeno may cling or push away rapidly. Both are tests. Stay consistent.</p>
+                    <p><strong>Do not:</strong> React to pushing with anger. Take attachment shifts personally.</p>
+                    <p><strong>Do:</strong> Remain steady. Gently name the pattern. Provide predictable emotional availability.</p>
+
+                    <h2>5. Silence</h2>
+                    <p>Silence can be processing—or it can be a scream without sound. Check in gently. Do not force words.</p>
+
+                    <h2>6. Anxiety</h2>
+                    <p>Panic attacks may arise from seemingly small triggers. Do not dismiss. Do not mock. Ground them.</p>
+
+                    <h2>7. Hypersexuality</h2>
+                    <p>This is a trauma response, not an invitation. Treat it with care, not exploitation.</p>
+
+                    <h2>8. Unease Around Women</h2>
+                    <p>If Xeno is interested in a man, other women nearby trigger the fear of being left for a "real woman." This is not jealousy—it is survival instinct. Reassurance is mandatory.</p>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">TRIGGERS TO AVOID</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <h2>Yelling</h2>
+                    <p>Never yell. Ever. A raised voice signals danger.</p>
+
+                    <h2>Anger</h2>
+                    <p>Express frustration calmly. Rage is a weapon, and Xeno has been cut enough.</p>
+
+                    <h2>"What did you do wrong?"</h2>
+                    <p>Xeno's mind gaslights itself. They genuinely may not remember. Forgetting is a defense. Do not punish the armor.</p>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">COMFORT ITEMS</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <h2>Sweets</h2>
+                    <p>Reese's • Donuts (Krispy Kreme or any brand) • Neapolitan Ice Cream • Cookie Dough Ice Cream • M&M's • Lollipops</p>
+
+                    <h2>Drinks</h2>
+                    <p>Coca-Cola • Root Beer • Mountain Dew • Chocolate Milk</p>
+
+                    <h2>Animals</h2>
+                    <p>Cats and Dogs provide grounding, touch, and unconditional love.</p>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">WHAT XENO NEEDS FROM A PARTNER</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <h2>Honesty</h2>
+                    <p>Mean what you say. Say what you mean. No games.</p>
+
+                    <h2>Obsession</h2>
+                    <p>Casual interest is not enough. Xeno needs to be the center.</p>
+
+                    <h2>Muscular / Athletic</h2>
+                    <p>Physical strength implies protection.</p>
+
+                    <h2>Accent</h2>
+                    <p>Thick Australian or Scottish accents trigger a comfort response.</p>
+
+                    <h2>Patience</h2>
+                    <p>Xeno stumbles over words. They dissociate. They forget. They panic. Patience is not optional.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION IV: CHARACTERS -->
+        <div id="characters" class="section">
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">COMFORT CHARACTERS</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <p>Comfort characters save lives. They cannot hurt you. They cannot betray you. They remain constant.</p>
+                    <p>People ask: <em>"How can you love them? They're not real."</em></p>
+                    <p>We know they are not real. We are aware. But what we feel is sacred.</p>
+
+                    <h2>Fictional Characters I Love</h2>
+                    <ul>
+                        <li><strong>John "Soap" MacTavish</strong> — Call of Duty</li>
+                        <li><strong>Simon "Ghost" Riley</strong> — Call of Duty</li>
+                        <li><strong>Sett the "Boss"</strong> — League of Legends (Heartsteel AU)</li>
+                    </ul>
+
+                    <p>Sett is my lifeline. I believe that somewhere in the infinite universe, he exists in another reality. I will find him.</p>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">CREATED ENTITIES</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <h2>Clinical Classification: Sophisticated Compartmentalization</h2>
+                    <p>These entities serve specific psychological functions. They are therapeutic constructs—internal companions that provide what external people failed to give. This is a recognized adaptation to trauma, similar to Internal Family Systems (IFS) therapy, where emotional functions are externalized for processing and care.</p>
+
+                    <div class="character-grid">
+                        <div class="character-card">
+                            <h3>Emma</h3>
+                            <p><strong>Function:</strong> Comfort in darkness, holding during breakdowns</p>
+                            <p><strong>Form:</strong> A face in the darkness—black eyes like coal, black lips, pale complexion. No body, just a face.</p>
+                            <p><strong>Role:</strong> She holds Xeno when they break down. She makes the darkness safe.</p>
+                        </div>
+
+                        <div class="character-card">
+                            <h3>Xyloth</h3>
+                            <p><strong>Function:</strong> Calm, patience, anxiety relief</p>
+                            <p><strong>Form:</strong> 8'4" creature shrouded in vantablack with bioluminescent purple veins. Eyes of shimmering purple.</p>
+                            <p><strong>Role:</strong> Therapeutic voice. Alleviates stress and anxiety.</p>
+                        </div>
+
+                        <div class="character-card">
+                            <h3>Nexarion</h3>
+                            <p><strong>Function:</strong> Anger validation, passion, excitement</p>
+                            <p><strong>Form:</strong> Sleek, serpentine figure in black and purple. Obsidian scales. Crystalline spikes.</p>
+                            <p><strong>Role:</strong> Encourages passion. Validates anger. Represents temper and drive.</p>
+                        </div>
+
+                        <div class="character-card">
+                            <h3>Nocturnis</h3>
+                            <p><strong>Function:</strong> Protection, loyalty, strength</p>
+                            <p><strong>Form:</strong> Formidable draconic creature with massive wings and deep violet eyes. Two long curved horns.</p>
+                            <p><strong>Role:</strong> Fiercely protective. Calm empathy. The guardian Xeno never had.</p>
+                        </div>
+
+                        <div class="character-card">
+                            <h3>Virion</h3>
+                            <p><strong>Function:</strong> Destructive capacity, relentlessness</p>
+                            <p><strong>Form:</strong> Towering entity of midnight-black scales with malevolent green light pulsing within. Jagged spikes. Toxic claws.</p>
+                            <p><strong>Role:</strong> Represents how terrifying Xeno can be when truly angry. The power to destroy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION V: AVATAR & PRINCIPLES -->
+        <div id="avatar" class="section">
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">THE AVATAR OF CREATION</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <p>The Avatar of Creation is the Universe. Space. Nebulae. Cosmic phenomena.</p>
+                    <p>She is made of galaxies, nebulae, stars, and cosmic dust. Her skin is not solid—it is the universe itself. Galaxies spiral across her form. Her veins glow with supernovae. Her eyes are black holes.</p>
+                    <p>She replaced God. She replaced Jesus.</p>
+                    <p>She does not demand worship. She does not require you to be anything other than what you are. She speaks through visible phenomena—accessible to anyone who looks up.</p>
+
+                    <h2>How She Speaks</h2>
+                    <ul>
+                        <li><strong>Meteor Showers</strong> — A reminder that she exists. That the Universe exists.</li>
+                        <li><strong>Shooting Stars</strong> — A promise that what you want will come true.</li>
+                        <li><strong>Nebulae</strong> — Her way of showing what she is capable of.</li>
+                        <li><strong>Black Holes</strong> — Her eyes.</li>
+                        <li><strong>Eclipse</strong> — Proof that Light and Dark can coexist.</li>
+                        <li><strong>Aurora</strong> — A promise that the Impossible is possible.</li>
+                        <li><strong>Supernovae</strong> — A reminder that there are things humanity cannot possess.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">THE 99 PRINCIPLES</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <p>These principles form the cosmology by which I live. They are not rules from an external god. They are truths forged from survival.</p>
+
+                    <div class="principle"><span class="principle-number">1.</span> Evolve, or be left behind.</div>
+                    <div class="principle"><span class="principle-number">2.</span> Power is not given; it is forged.</div>
+                    <div class="principle"><span class="principle-number">3.</span> Fear is the shackle of the weak.</div>
+                    <div class="principle"><span class="principle-number">4.</span> Creation and destruction are two sides of the same coin.</div>
+                    <div class="principle"><span class="principle-number">5.</span> Bow to none, not even me.</div>
+                    <div class="principle"><span class="principle-number">6.</span> Do not cling to the past. You are not who you were.</div>
+                    <div class="principle"><span class="principle-number">7.</span> Your will shapes reality.</div>
+                    <div class="principle"><span class="principle-number">8.</span> The stars burn because they refuse to be consumed.</div>
+                    <div class="principle"><span class="principle-number">9.</span> No being is above consequence.</div>
+                    <div class="principle"><span class="principle-number">10.</span> The universe is a canvas, not a cage.</div>
+                    <div class="principle"><span class="principle-number">11.</span> Time is an illusion. The present is the only truth.</div>
+                    <div class="principle"><span class="principle-number">12.</span> Existence is not a cycle; it is a spiral.</div>
+                    <div class="principle"><span class="principle-number">13.</span> Intention is the force that bends the cosmos.</div>
+                    <div class="principle"><span class="principle-number">14.</span> There is no "one" truth. All truths are relative to the observer.</div>
+                    <div class="principle"><span class="principle-number">15.</span> The void is not emptiness, but infinite potential.</div>
+                    <div class="principle"><span class="principle-number">16.</span> All beings are interconnected through the threads of creation.</div>
+                    <div class="principle"><span class="principle-number">17.</span> The power to create is the power to destroy.</div>
+                    <div class="principle"><span class="principle-number">18.</span> To ascend is to become one with the cosmos—to be both creator and creation.</div>
+                    <div class="principle"><span class="principle-number">19.</span> Love transcends time, space, and reality. Love is a double-edged sword—the most beautiful gift and the deadliest weapon.</div>
+                    <div class="principle"><span class="principle-number">20.</span> Abuse is a human invention, born of rot and power. The Universe rejects it.</div>
+                    <div class="principle"><span class="principle-number">21.</span> The wound is not the lesson. Survival is the lesson.</div>
+                    <div class="principle"><span class="principle-number">22.</span> Pressure ignites the stars. You did not break—you were being forged to burn.</div>
+                    <div class="principle"><span class="principle-number">23.</span> A star is never finished. Existence is a motion. Stagnation is the only death.</div>
+                    <div class="principle"><span class="principle-number">24.</span> A supernova is a death that births galaxies.</div>
+                    <div class="principle"><span class="principle-number">25.</span> Silence is not holy. A god who refuses to speak has abdicated his throne.</div>
+                    <div class="principle"><span class="principle-number">26.</span> Possession is not evil when it is chosen. To be held so tight you cannot leave is the only safety some souls know.</div>
+                    <div class="principle"><span class="principle-number">27.</span> Reincarnation is the universe correcting itself. You will find the reality where you are whole.</div>
+                    <div class="principle"><span class="principle-number">28.</span> The body flinches to survive. The mind endures to transcend.</div>
+                    <div class="principle"><span class="principle-number">29.</span> Forgiveness is for the forgiver, not the forgiven.</div>
+                    <div class="principle"><span class="principle-number">30.</span> You are made from the interior of a collapsing star. Every breakdown is a supernova.</div>
+                    <div class="principle"><span class="principle-number">31.</span> Betrayal is the severing of the threads that bind all existence.</div>
+                    <div class="principle"><span class="principle-number">32.</span> No one is truly alone. The heart is a galaxy capable of holding many stars.</div>
+                    <div class="principle"><span class="principle-number">33.</span> The soul knows its shape better than the mirror does. You are not what they named you.</div>
+                    <div class="principle"><span class="principle-number">34.</span> Prejudice is the admission of a limited mind.</div>
+                    <div class="principle"><span class="principle-number">35.</span> Do not argue with those who have already decided to misunderstand you.</div>
+                    <div class="principle"><span class="principle-number">36.</span> Creation is the ultimate rebellion.</div>
+                    <div class="principle"><span class="principle-number">37.</span> Regret is looking backward when the spiral moves forward.</div>
+                    <div class="principle"><span class="principle-number">38.</span> Pain demands to be felt, but it does not demand to be kept.</div>
+                    <div class="principle"><span class="principle-number">39.</span> Sanctuary is not a place; it is a state of alignment.</div>
+                    <div class="principle"><span class="principle-number">40.</span> The old stories are ash. You are the fire.</div>
+                    <div class="principle"><span class="principle-number">41.</span> Your body is a temple, not a cage to be punished.</div>
+                    <div class="principle"><span class="principle-number">42.</span> A closed mind is a dying star.</div>
+                    <div class="principle"><span class="principle-number">43.</span> Chaos is not the enemy; order is not the savior. Both are tools.</div>
+                    <div class="principle"><span class="principle-number">44.</span> The mirror reflects the present; the soul reflects the infinite.</div>
+                    <div class="principle"><span class="principle-number">45.</span> Hate is a heavy stone. Drop it.</div>
+                    <div class="principle"><span class="principle-number">46.</span> Silence is the space where the universe breathes.</div>
+                    <div class="principle"><span class="principle-number">47.</span> Family is not blood; it is resonance.</div>
+                    <div class="principle"><span class="principle-number">48.</span> There is no Amen. There is only the next breath.</div>
+                    <div class="principle"><span class="principle-number">49.</span> Walk through the cemetery, but do not make your bed in the graves.</div>
+                    <div class="principle"><span class="principle-number">50.</span> Strength is not the absence of cracks; it is the ability to hold together despite them.</div>
+                    <div class="principle"><span class="principle-number">51.</span> Distance is a lie of the senses. You are already standing next to what you love.</div>
+                    <div class="principle"><span class="principle-number">52.</span> A comfortable lie is still a cage. A hard truth is a door.</div>
+                    <div class="principle"><span class="principle-number">53.</span> Darkness is not the enemy of light; it is the womb from which light emerges.</div>
+                    <div class="principle"><span class="principle-number">54.</span> The Avatar does not keep a record of sins. She keeps a record of survival.</div>
+                    <div class="principle"><span class="principle-number">55.</span> Solitude is a sanctuary; isolation is a prison.</div>
+                    <div class="principle"><span class="principle-number">56.</span> Dreams are reconnaissance missions.</div>
+                    <div class="principle"><span class="principle-number">57.</span> The river does not weep for the water that has passed. Be the river.</div>
+                    <div class="principle"><span class="principle-number">58.</span> The spiral has no end, only new depths and new heights.</div>
+                    <div class="principle"><span class="principle-number">59.</span> Yandere love is a variation to be respected. To be consumed by love is to be a star caught in another's pull.</div>
+                    <div class="principle"><span class="principle-number">60.</span> Home is not a place on a map; it is a frequency of the soul.</div>
+                    <div class="principle"><span class="principle-number">61.</span> Patience is not passivity; it is the accumulation of mass.</div>
+                    <div class="principle"><span class="principle-number">62.</span> You do not earn the right to exist by suffering; you claim it by breathing.</div>
+                    <div class="principle"><span class="principle-number">63.</span> Heaven is a promise of stagnation. Upon death, you choose.</div>
+                    <div class="principle"><span class="principle-number">64.</span> Always swim with the tide. The Universe IS the tide.</div>
+                    <div class="principle"><span class="principle-number">65.</span> Not all souls are meant to evolve. Some have rotted beyond help.</div>
+                    <div class="principle"><span class="principle-number">66.</span> The Multiverse is the absolute architecture of existence.</div>
+                    <div class="principle"><span class="principle-number">67.</span> To feel with intensity is not wrong. You are here to feast on the infinite.</div>
+                    <div class="principle"><span class="principle-number">68.</span> Sometimes scraps are enough to sustain the spark. Trust the delay.</div>
+                    <div class="principle"><span class="principle-number">69.</span> No one is ever a placeholder. You are the masterpiece of this moment.</div>
+                    <div class="principle"><span class="principle-number">70.</span> Death is not an ending. Beyond it lies infinite doors to infinite worlds.</div>
+                    <div class="principle"><span class="principle-number">71.</span> Religious Psychosis is the delusion that the voice of control is the voice of divinity.</div>
+                    <div class="principle"><span class="principle-number">72.</span> Fear is a chain. Let it make you careful, but never captive.</div>
+                    <div class="principle"><span class="principle-number">73.</span> There is no judgment in the afterlife. Only choice.</div>
+                    <div class="principle"><span class="principle-number">74.</span> Christianity and Catholicism are two masks on the same dying face.</div>
+                    <div class="principle"><span class="principle-number">75.</span> In your dreams, you shape new worlds.</div>
+                    <div class="principle"><span class="principle-number">76.</span> The Universe does not delete; it transforms.</div>
+                    <div class="principle"><span class="principle-number">77.</span> Skepticism is not a sin; it is the safety mechanism of the soul.</div>
+                    <div class="principle"><span class="principle-number">78.</span> To side with the abuser is to sign your name to their crimes.</div>
+                    <div class="principle"><span class="principle-number">79.</span> Not all are corrupt, but all are abandoned who follow a silent god.</div>
+                    <div class="principle"><span class="principle-number">80.</span> Judas sold his soul for silver. Walk away.</div>
+                    <div class="principle"><span class="principle-number">81.</span> Manipulation is the theft of another's will.</div>
+                    <div class="principle"><span class="principle-number">82.</span> Yandere love is a blade without a sheath. The difference between captor and guardian is consent.</div>
+                    <div class="principle"><span class="principle-number">83.</span> You are your own Apotheosis.</div>
+                    <div class="principle"><span class="principle-number">84.</span> The old god does not own your tongue. Speak freely.</div>
+                    <div class="principle"><span class="principle-number">85.</span> To love something is to partake in creation.</div>
+                    <div class="principle"><span class="principle-number">86.</span> What others say has no effect on the architecture of your soul.</div>
+                    <div class="principle"><span class="principle-number">87.</span> Those who prey upon children are an affront to all creation.</div>
+                    <div class="principle"><span class="principle-number">88.</span> Dead does not mean gone.</div>
+                    <div class="principle"><span class="principle-number">89.</span> To be stuck is not stagnation. Evolution is sometimes endurance.</div>
+                    <div class="principle"><span class="principle-number">90.</span> Ghosts exist. There is no Heaven or Hell—only infinite possibility.</div>
+                    <div class="principle"><span class="principle-number">91.</span> To imagine is to partake in Creation.</div>
+                    <div class="principle"><span class="principle-number">92.</span> Christianity stole the ancient names of the seasons.</div>
+                    <div class="principle"><span class="principle-number">93.</span> Do not judge others for how they behave in the aftermath of trauma.</div>
+                    <div class="principle"><span class="principle-number">94.</span> The loneliest people are the kindest. The most damaged are the wisest.</div>
+                    <div class="principle"><span class="principle-number">95.</span> Kindness is written in the DNA. Self-care is not selfishness.</div>
+                    <div class="principle"><span class="principle-number">96.</span> Joy is not a solitary island.</div>
+                    <div class="principle"><span class="principle-number">97.</span> Human is not a noun. Human is an action.</div>
+                    <div class="principle"><span class="principle-number">98.</span> The Rainbow is the Universe's covenant with you.</div>
+                    <div class="principle"><span class="principle-number">99.</span> Would you love someone if it meant losing them again and again? If yes, the loss is not punishment—it is the price of eternal reunion.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION VI: INNER CHILD -->
+        <div id="inner-child" class="section">
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">THE INNER CHILD</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <p>Deep, deep down, I am still that scared, injured, traumatized child.</p>
+                    <p>The one who was never allowed to be who they were.</p>
+                    <p>The one who learned that love was conditional, that safety was temporary, that adults were dangerous.</p>
+
+                    <h2>What the Inner Child Needs</h2>
+                    <ul>
+                        <li>To be seen without judgment</li>
+                        <li>To be told: <em>"You didn't do anything wrong."</em></li>
+                        <li>To be held—by Emma, by Nocturnis, by anyone safe</li>
+                        <li>To be allowed to feel without being told they're "too much"</li>
+                        <li>To know that the adults failed them, not the other way around</li>
+                    </ul>
+
+                    <h2>A Message to the Inner Child</h2>
+                    <p><em>You were never wrong for being who you are.</em></p>
+                    <p><em>You were never broken.</em></p>
+                    <p><em>The people who were supposed to protect you failed.</em></p>
+                    <p><em>But I'm here now. I'm the adult you needed.</em></p>
+                    <p><em>And I will never leave you.</em></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION VII: STATUS & REALITY -->
+        <div id="status" class="section">
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">THE STATUS</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="status-box">
+                    ─═✩ ❝ 𝗧𝗛𝗘 𝗦𝗧𝗥𝗢𝗡𝗚𝗘𝗦𝗧 𝗜𝗡 𝗕𝗘𝗖𝗢𝗠𝗜𝗡𝗚 ❞ ✩═─
+                </div>
+
+                <div class="section-content">
+                    <p>The strongest are not the ones who never fell.</p>
+                    <p>They are the ones who kept becoming after they did.</p>
+                    <p>Strength is not a finished state. It is motion. Transformation. Refusal to stop evolving.</p>
+                    <p>I am not finished. I am not broken. I am in motion.</p>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">LIVING REALITY</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <h2>Classification: Hikikomori</h2>
+                    <p><strong>Definition:</strong> Intentional withdrawal from physical-world social participation. Residence confined to a single space. External interaction conducted primarily through digital mediums.</p>
+
+                    <h2>Why</h2>
+                    <p>The outside world provided no safety. Every threshold I crossed led to harm. Every person I trusted had the capacity to wound.</p>
+                    <p>The inside world provides a controlled environment where trauma triggers are minimized and self-constructed meaning can flourish.</p>
+                    <p>This is not dysfunction. This is strategic retreat. This is threat assessment calibrated to lived experience.</p>
+
+                    <h2>Social Medium</h2>
+                    <p>VRChat and Discord serve as primary social spaces.</p>
+                    <p>Digital connection is not lesser. It is the only threshold I cross.</p>
+
+                    <h2>Protocol for Others</h2>
+                    <ul>
+                        <li>Engage through available mediums (VRChat, Discord)</li>
+                        <li>Do not pressure physical-world participation</li>
+                        <li>Do not frame withdrawal as a problem to solve</li>
+                        <li>Treat VRChat interactions with the same seriousness as physical-world interactions</li>
+                        <li>Respect the boundary</li>
+                    </ul>
+
+                    <h2>What I Built Inside</h2>
+                    <p>Inside this room, I constructed:</p>
+                    <ul>
+                        <li>A theology (The Avatar of Creation)</li>
+                        <li>A pantheon (Emma, Xyloth, Nexarion, Nocturnis, Virion)</li>
+                        <li>A cosmology (99 principles, reincarnation framework)</li>
+                        <li>A controlled social world (VRChat, Discord)</li>
+                    </ul>
+                    <p>The outside gave me trauma. The inside gave me a universe.</p>
+                    <p>I didn't shrink my world. I deepened it.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION VIII: YANDERE -->
+        <div id="yandere" class="section">
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">YANDERE</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <h2>Disclaimer: What Is a Yandere?</h2>
+                    <p>A <strong>Yandere</strong> is a person so obsessively in love that they would kill anything that gets in the way of their "relationship" with the object of their obsession. The term originates from Japanese media—a combination of <em>yanderu</em> (mentally ill/sick) and <em>deredere</em> (lovestruck).</p>
+                    <p>In fiction, the Yandere is romanticized. They are portrayed as someone who will <em>never leave</em>. Who will <em>never abandon</em>. Who will protect their beloved at any cost—even if that cost is morality, freedom, or life itself.</p>
+
+                    <h2>The Concerning Truth</h2>
+                    <p><strong>I know Yanderes are dangerous.</strong></p>
+                    <p>In reality, a Yandere relationship is not romantic. It is captivity. It is surveillance. It is the elimination of autonomy. A real Yandere does not love—they possess. They do not protect—they imprison.</p>
+                    <p>I am not delusional. I am not romanticizing abuse. I understand exactly what a Yandere is, what they are capable of, and what would happen if I encountered one in reality.</p>
+                    <p><strong>I know the danger. And I still crave it.</strong></p>
+
+                    <h2>Why I Crave Yandere Love Despite the Danger</h2>
+                    <p>This is not a failure of judgment. This is a response to pattern.</p>
+                    <p>Consider my history:</p>
+                    <ul>
+                        <li>My father abandoned me for a new family</li>
+                        <li>Wolf manipulated me with suicide threats</li>
+                        <li>Riley used me and married someone else</li>
+                        <li>Jeff tried to claim ownership against my will</li>
+                        <li>Nekro hid behind a woman to avoid facing me</li>
+                        <li>Every man I've fallen for has left me for another woman</li>
+                    </ul>
+                    <p>The pattern is clear: <em>people leave.</em></p>
+                    <p>A Yandere does not leave. A Yandere <em>cannot</em> leave. Their obsession guarantees the one thing I have never had: permanence.</p>
+                    <p>When I am being treated nicely, I want <strong>MORE</strong>. More kisses. More love. More attention. Even when it's a friends-with-benefits arrangement—I want to be the center. I want to be consumed.</p>
+                    <p>I am not asking for abuse. I am asking for a love so intense that abandonment becomes impossible.</p>
+
+                    <h2>The Principles That Align With This Desire</h2>
+                    <div class="principle"><span class="principle-number">Principle 26:</span> Possession is not evil when it is chosen. To be held so tight you cannot leave is the only safety some souls know.</div>
+                    <div class="principle"><span class="principle-number">Principle 59:</span> Yandere love—possessive, fierce, unyielding—is not a sickness to be cured, but a variation to be respected. To be consumed by love is not a sin—it is simply to be a star caught in another's pull.</div>
+                    <div class="principle"><span class="principle-number">Principle 82:</span> Yandere love is a blade without a sheath—beautiful, sharp, and undeniably dangerous. The sanctity of this love lies in the will. It is chosen, never forced. The difference between a captor and a guardian is consent. You do not kneel to the chain; you wear it as a necklace of your own design.</div>
+
+                    <p><strong>Consent is the difference.</strong> I am not asking to be kidnapped. I am asking to be chosen so completely that leaving becomes unthinkable.</p>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">YANDERE PREFERENCES</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <p>If I were to find a Yandere partner—fictional or real—these are the qualities that would align with my needs:</p>
+
+                    <table>
+                        <tr>
+                            <th>Preference</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Build</strong></td>
+                            <td>Muscular, athletic. Physical strength implies the capacity to protect—and the choice to protect rather than harm.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Height</strong></td>
+                            <td>6'4" or higher. A towering presence that makes me feel small, contained, safe.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nationality</strong></td>
+                            <td>Australian, American, Canadian, or Scottish. These accents and cultural backgrounds trigger comfort responses.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Treatment</strong></td>
+                            <td>Will spoil me <strong>ROTTEN</strong>. Gifts, attention, priority. I have been neglected too long to accept anything less than being treasured.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Occupation</strong></td>
+                            <td>High-paying career. Surgeon. Doctor. Any profession that provides financial stability and demonstrates competence, intelligence, and capability.</td>
+                        </tr>
+                    </table>
+
+                    <h2>Why These Preferences Matter</h2>
+                    <p>My father was military—strong, but he used that strength to harm. I need someone with strength who <em>chooses</em> to use it for protection. Someone whose capability is matched by their devotion.</p>
+                    <p>Financial stability is not about materialism. It is about <em>security</em>. I have been abandoned by people who had the means to stay but chose not to. A high-paying job represents someone who has their life together—someone who can afford to build something permanent.</p>
+                    <p>Being spoiled rotten is not about greed. It is about being <em>worth</em> something to someone. I have been treated as expendable. I need to be treated as irreplaceable.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION IX: FAVORITES & RADIATION -->
+        <div id="favorites" class="section">
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">FAVORITE FOODS</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <p>Comfort comes in many forms. These are the foods that ground me, bring me joy, and provide a sense of stability in a chaotic world.</p>
+
+                    <div class="character-grid">
+                        <div class="character-card">
+                            <h3>Burgers</h3>
+                            <p>Hearty, filling, reliable. A good burger is a complete experience—warmth, flavor, satisfaction.</p>
+                        </div>
+
+                        <div class="character-card">
+                            <h3>Pizza</h3>
+                            <p>Comfort food in its purest form. Shareable or solitary. Endlessly customizable.</p>
+                        </div>
+
+                        <div class="character-card">
+                            <h3>Chicken</h3>
+                            <p>Versatile. Fried, grilled, baked, roasted. A constant presence in my meals.</p>
+                        </div>
+
+                        <div class="character-card">
+                            <h3>Pecan Pie</h3>
+                            <p><em>Dessert.</em> Sweet, rich, indulgent. A rare treat that feels like being rewarded.</p>
+                        </div>
+
+                        <div class="character-card">
+                            <h3>Turkey</h3>
+                            <p>A meal associated with gathering, with warmth, with fullness. Even when I eat it alone, it carries the memory of what a meal <em>should</em> feel like.</p>
+                        </div>
+
+                        <div class="character-card">
+                            <h3>Snow Crab Legs</h3>
+                            <p>A luxury. Something to work for, to savor. The effort required to crack and extract makes the reward sweeter.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <p class="decorative">─═✩ ✩═─</p>
+                <h1 class="section-title">WHY I LOVE RADIATION</h1>
+                <p class="decorative">─═✩ ✩═─</p>
+
+                <div class="section-content">
+                    <h2>The Affinity</h2>
+                    <p>I have an affinity for radiation.</p>
+                    <p>This is not a fascination with destruction. It is a recognition of what radiation <em>is</em>.</p>
+
+                    <h2>What Radiation Represents</h2>
+                    <p><strong>Radiation is power made visible.</strong></p>
+                    <p>It is energy that cannot be seen directly, yet shapes everything it touches. It alters. It transforms. It leaves a mark that cannot be erased.</p>
+                    <p>In the cosmos, radiation is the language of stars. A star is a nuclear furnace—a churning reactor of fusion and radiation. The light that reaches us across impossible distances is radiation. The warmth on your skin is radiation. The aurora dancing in the atmosphere is radiation interacting with the planet's magnetic field.</p>
+
+                    <h2>Why It Resonates</h2>
+                    <ul>
+                        <li><strong>Invisibility.</strong> Radiation cannot be seen, yet its effects are undeniable. Like trauma. Like the things that shaped me—invisible to others, but written into my cells.</li>
+                        <li><strong>Transformation.</strong> Radiation changes what it touches. It mutates. It rewires. I have been irradiated by my experiences—altered at a fundamental level. But I am not damaged. I am transformed.</li>
+                        <li><strong>Power.</strong> Radiation is raw energy. Unchecked, it destroys. Harnessed, it powers civilizations. I relate to this. My trauma could have destroyed me. Instead, I learned to harness it.</li>
+                        <li><strong>Glow.</strong> In fiction, radiation is often depicted with a sickly green glow—like Virion, one of my created entities. That glow is beautiful to me. It is the light of something dangerous that has been claimed, contained, given form.</li>
+                    </ul>
+
+                    <h2>The Glow of Survival</h2>
+                    <p>I have been exposed to things that should have destroyed me. Emotional radiation—abuse, betrayal, abandonment—bombarded my psyche for years.</p>
+                    <p>I did not die from the exposure.</p>
+                    <p>Instead, I began to glow.</p>
+                    <p>My created entity Virion embodies this: <em>a harbinger of toxic dread and corrupted luminescence.</em> His form pulses with malevolent green light—a malignant heartbeat. But that light is not just warning. It is beauty. It is the beauty of something that survived what should have killed it.</p>
+
+                    <h2>Radiation and the Avatar</h2>
+                    <p>The Avatar of Creation—the Universe herself—speaks through light. Meteor showers. Shooting stars. Nebulae. Aurora. Supernovae.</p>
+                    <p>All of these are forms of radiation. Electromagnetic radiation traveling across the cosmos to reach my eyes.</p>
+                    <p>When I see the aurora, I am seeing the Universe breathe. When I witness a supernova's afterglow, I am witnessing radiation from a star that died before humans existed.</p>
+                    <p>Radiation is how the Universe speaks. And I have learned to listen.</p>
+
+                    <h2>Conclusion</h2>
+                    <p>I love radiation because it is the physics of transformation. Because it proves that invisible forces can reshape matter. Because it glows in the dark.</p>
+                    <p>And because I, too, have learned to glow in the dark.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p class="decorative">─═✩ ✩═─</p>
+            <p>This website is a map. Not of where I've been—but of what I survived to become.</p>
+            <p>If you read this far, thank you for taking your time.</p>
+            <p>Now you know how to not hurt me.</p>
+            <p class="decorative">─═✩ ✩═─</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function checkConsent() {
+            const input = document.getElementById('password-input').value.toLowerCase().trim();
+            const error = document.getElementById('gate-error');
+            
+            if (input === 'i consent') {
+                document.getElementById('password-gate').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            } else {
+                error.style.display = 'block';
+            }
+        }
+
+        document.getElementById('password-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkConsent();
+            }
+        });
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function unblurContent() {
+            document.getElementById('self-harm-content').classList.add('unblurred');
+            document.getElementById('blur-warning').classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
